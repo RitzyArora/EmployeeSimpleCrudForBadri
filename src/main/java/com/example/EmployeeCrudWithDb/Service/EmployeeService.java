@@ -1,6 +1,7 @@
 package com.example.EmployeeCrudWithDb.Service;
 
 import com.example.EmployeeCrudWithDb.Entity.Employee;
+import com.example.EmployeeCrudWithDb.Exception.ResourceNotFoundException;
 import com.example.EmployeeCrudWithDb.Repository.EmployeeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -24,7 +25,7 @@ public class EmployeeService {
 
     public Employee getEmployeeById(Long id)
     {
-        return employeeRepository.findById(id).orElseThrow(()->new RuntimeException("Employee not found"));
+        return employeeRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("Employee not found"));
     }
 
     public Employee updateEmployee(Long id,Employee employee)
