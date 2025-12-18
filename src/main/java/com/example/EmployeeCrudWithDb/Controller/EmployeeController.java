@@ -4,6 +4,7 @@ import com.example.EmployeeCrudWithDb.Entity.Employee;
 import com.example.EmployeeCrudWithDb.Mapper.EmployeeMapper;
 import com.example.EmployeeCrudWithDb.Service.EmployeeService;
 import com.example.EmployeeCrudWithDb.dto.EmployeeDTO;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,33 +17,33 @@ public class EmployeeController {
     private EmployeeService employeeService;
 
 //create
-//    @PostMapping
-//    public Employee createEmployee(@RequestBody Employee employee)
-//    {
-//        return employeeService.addEmployee(employee);
-//    }
+    @PostMapping
+    public Employee createEmployee(@RequestBody Employee employee)
+    {
+        return employeeService.addEmployee(employee);
+    }
 
     //getAll
-//    @GetMapping
-//    public List<Employee> getAllEmployees()
-//    {
-//        return employeeService.getAllEmployees();
-//    }
+    @GetMapping
+    public List<Employee> getAllEmployees()
+    {
+        return employeeService.getAllEmployees();
+    }
 
 
     //for DTO with mapper class
-    @PostMapping
-    public EmployeeDTO createEmployee(@RequestBody EmployeeDTO dto)
-    {
-        Employee savedEmp=employeeService.addEmployee(EmployeeMapper.toEntity(dto));
-        return EmployeeMapper.toDTO(savedEmp);
-    }
-
-    @GetMapping
-    public List<EmployeeDTO> getAllEmployees()
-    {
-        return employeeService.getAllEmployees().stream().map(EmployeeMapper::toDTO).toList();
-    }
+//    @PostMapping
+//    public EmployeeDTO createEmployee(@Valid @RequestBody EmployeeDTO dto)
+//    {
+//        Employee savedEmp=employeeService.addEmployee(EmployeeMapper.toEntity(dto));
+//        return EmployeeMapper.toDTO(savedEmp);
+//    }
+//
+//    @GetMapping
+//    public List<EmployeeDTO> getAllEmployees()
+//    {
+//        return employeeService.getAllEmployees().stream().map(EmployeeMapper::toDTO).toList();
+//    }
 
     //getById
 
@@ -53,7 +54,7 @@ public class EmployeeController {
     }
     //update
     @PutMapping("/{id}")
-    public Employee updateEmployee(@PathVariable Long id,@RequestBody EmployeeDTO employee)
+    public Employee updateEmployee(@PathVariable Long id,@RequestBody Employee employee)
     {
         return employeeService.updateEmployee(id,employee);
     }

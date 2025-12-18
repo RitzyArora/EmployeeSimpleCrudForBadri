@@ -1,16 +1,21 @@
 package com.example.EmployeeCrudWithDb.dto;
 
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 
 public class EmployeeDTO {
 
     private Long id;
-
+    @NotBlank(message="Employee name is required")
     private String employeeName;
-
+    @NotBlank(message="Email is required")
+    @Email(message="Email should be valid")
     private String employeeEmail;
 
     private String employeeDepartment;
+   @Positive(message = "Salary should be greater than zero")
     private Double salary;
 
     public EmployeeDTO(String employeeName, String employeeEmail, String employeeDepartment, Double salary) {
