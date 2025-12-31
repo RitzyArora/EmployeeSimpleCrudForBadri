@@ -3,6 +3,8 @@ package com.example.OrderService.Controller;
 import com.example.OrderService.Entity.Order;
 import com.example.OrderService.Entity.ProductResponse;
 import com.example.OrderService.Repository.OrderRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,6 +25,8 @@ public class OrderController {
     @Autowired
     WebClient webClient;
 
+    private static final Logger logger=LoggerFactory.getLogger(OrderController.class);
+
     @PostMapping
 //    public Order createOrder(@RequestBody Order order)
 //    {
@@ -36,6 +40,8 @@ public class OrderController {
 
     public Order createOrder(@RequestBody Order order)
     {
+        logger.info("Creating order for productId={}",order.getProductId());
+
        ProductResponse productResponse=webClient.get()
                .uri("http://localhost:8081/api/products/"+order.getProductId())
                .retrieve()
